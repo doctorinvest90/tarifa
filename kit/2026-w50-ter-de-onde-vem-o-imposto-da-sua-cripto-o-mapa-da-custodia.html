@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De onde vem o imposto da sua cripto: o mapa da custódia | Doctor Invest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0 auto; padding: 40px 24px 64px; max-width: 720px;
+         font: 17px/1.65 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  .marca { font: 600 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+           text-transform: uppercase; color: #8a6d3b; margin-bottom: 24px; }
+  ol, ul { padding-left: 24px; }
+  li { margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+  th, td { border: 1px solid #e0dcd4; padding: 8px 10px; text-align: left; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e0dcd4; margin: 40px 0 24px; }
+  footer { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .quiz { background: #faf8f4; border: 1px solid #e0dcd4; border-radius: 6px;
+          padding: 20px 22px; }
+  .quiz-tag { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+              text-transform: uppercase; color: #8a6d3b; margin-bottom: 10px; }
+  .quiz-pergunta { font-weight: 700; margin: 0 0 10px; }
+  .quiz-veredito { margin: 0 0 10px; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  .quiz-veredito.certo { color: #1d6b3f; }
+  .quiz-veredito.errado { color: #8a2f2f; }
+  .quiz-exp { margin: 0; font-size: 16px; color: #4a4a4a; }
+  .quiz-sep { margin: 32px 0 28px; }
+  .nps { margin: 14px 0 0; font: 15px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .nps-q { margin-right: 10px; }
+  /* Estrela, e não o número 1–5: cinco caixinhas numeradas não dizem sozinhas
+     qual ponta é a boa, e o leitor tem que adivinhar se 1 é "péssimo" ou
+     "primeiro lugar". A régua de estrela já carrega a direção. */
+  .nps-b { font-size: 22px; line-height: 1; color: #d8d2c6; background: none; border: 0;
+           padding: 0 1px; cursor: pointer; vertical-align: middle; }
+  .nps-b.on { color: #8a6d3b; }
+  /* Checklists costam trazer tabela, e a 375px uma tabela de 3 colunas já fica
+     no limite. Aperta o padding em vez de deixar estourar a largura. */
+  @media (max-width: 480px) {
+    body { padding: 28px 18px 48px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+    .quiz { padding: 16px; }
+  }
+  /* O quiz é do e-mail, não da folha: quem imprime leva a ferramenta, não o
+     jogo. */
+  @media print {
+    body { padding: 0; max-width: none; font-size: 12pt; }
+    .marca { color: #000; }
+    footer, .quiz, .quiz-sep, .nps { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="quiz">
+  <div class="quiz-tag">Quiz da edição</div>
+  <p class="quiz-pergunta">Você mantém a mesma cripto, com o mesmo histórico de vendas, em duas corretoras: uma brasileira e uma estrangeira. O que muda no imposto?</p>
+  <p class="quiz-veredito" id="qv"></p>
+  <p class="quiz-exp">A custódia define o regime. Fora do Brasil, a Lei 14.754 tributa o ganho a 15% na declaração anual, sem o piso de R$ 35 mil por mês que isenta as vendas pequenas na corretora nacional.</p>
+</section>
+<script>
+(function () {
+  var q = {"pergunta":"Você mantém a mesma cripto, com o mesmo histórico de vendas, em duas corretoras: uma brasileira e uma estrangeira. O que muda no imposto?","opcoes":[{"letra":"A","texto":"Nada, cripto é tributada igual onde quer que esteja custodiada"},{"letra":"B","texto":"A corretora estrangeira entra na Lei 14.754 (15% na declaração anual, sem o piso de R$ 35 mil por mês); a brasileira segue o ganho de capital, com a isenção mensal"},{"letra":"C","texto":"A corretora estrangeira é sempre isenta, porque está fora do Brasil"},{"letra":"D","texto":"Só paga imposto quem vende mais de R$ 1 milhão no ano"}],"gabarito":"B","explicacao":"A custódia define o regime. Fora do Brasil, a Lei 14.754 tributa o ganho a 15% na declaração anual, sem o piso de R$ 35 mil por mês que isenta as vendas pequenas na corretora nacional."};
+  var alvo = document.getElementById("qv");
+  var texto = function (l) {
+    for (var i = 0; i < q.opcoes.length; i++) if (q.opcoes[i].letra === l) return q.opcoes[i].texto;
+    return "";
+  };
+  var escolha = new URLSearchParams(location.search).get("o");
+  var certa = q.gabarito + ") " + texto(q.gabarito);
+  if (escolha && texto(escolha)) {
+    var acertou = escolha === q.gabarito;
+    alvo.textContent = acertou
+      ? "Você marcou " + certa + ". É essa."
+      : "Você marcou " + escolha + ") " + texto(escolha) + ". A resposta é " + certa + ".";
+    alvo.className = "quiz-veredito " + (acertou ? "certo" : "errado");
+  } else {
+    alvo.textContent = "A resposta é " + certa + ".";
+  }
+})();
+</script>
+<hr class="quiz-sep">
+<div class="marca">Doctor Invest</div>
+<h1>De onde vem o imposto da sua cripto: o mapa da custódia</h1>
+<p><strong>Dois regimes, decididos pela corretora</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Corretora no Brasil</th>
+<th>Corretora no exterior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Regime</td>
+<td>Ganho de capital</td>
+<td>Aplicação financeira no exterior (Lei 14.754)</td>
+</tr>
+<tr>
+<td>Isenção</td>
+<td>Vendas até R$ 35 mil no mês ficam isentas</td>
+<td>Sem isenção por valor de venda</td>
+</tr>
+<tr>
+<td>Alíquota</td>
+<td>15% a 22,5%, por faixa de lucro</td>
+<td>15% fixo sobre o ganho</td>
+</tr>
+<tr>
+<td>Quando paga</td>
+<td>DARF, até o fim do mês seguinte à venda</td>
+<td>Na declaração anual</td>
+</tr>
+<tr>
+<td>Gatilho do imposto</td>
+<td>Venda ou troca da cripto</td>
+<td>Venda ou troca da cripto</td>
+</tr>
+</tbody></table>
+<p><strong>Checklist da semana</strong></p>
+<ol>
+<li><strong>Liste cada corretora e carteira</strong> onde você tem cripto. Ao lado, marque brasileira ou estrangeira (sem CNPJ brasileiro, trate como estrangeira).</li>
+<li><strong>Para o que está no exterior, levante o custo em reais</strong> de cada lote, pela cotação do dólar no dia da compra.</li>
+<li><strong>Separe o que você já realizou</strong> em 2024 e 2025. Venda por reais, conversão em stablecoin e troca de uma cripto por outra contam como realização.</li>
+<li><strong>Leve o mapa ao contador antes de abril.</strong> No exterior, o ganho vai na declaração anual a 15%; no Brasil, é DARF no mês seguinte.</li>
+</ol>
+<p><strong>Regras de bolso</strong></p>
+<ul>
+<li>A valorização que você só segura no app não paga imposto. O gatilho é a realização do ganho.</li>
+<li>No exterior não há o piso de R$ 35 mil por mês. Qualquer ganho realizado é tributado.</li>
+<li>Toda a sua cripto entra na ficha de bens e direitos da declaração, esteja no Brasil ou fora.</li>
+<li>Se a sua posição total no exterior passar de US$ 1 milhão, há ainda a declaração de capitais brasileiros no exterior (CBE) ao Banco Central.</li>
+</ul>
+
+<hr>
+<footer>Hélio Barros · Doctor Invest · esta página acompanha a newsletter “A jornada do médico investidor”.</footer>
+</body>
+</html>
