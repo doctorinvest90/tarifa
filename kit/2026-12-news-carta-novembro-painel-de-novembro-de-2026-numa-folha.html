@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de novembro de 2026, numa folha | Doctor Invest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0 auto; padding: 40px 24px 64px; max-width: 720px;
+         font: 17px/1.65 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  .marca { font: 600 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+           text-transform: uppercase; color: #8a6d3b; margin-bottom: 24px; }
+  ol, ul { padding-left: 24px; }
+  li { margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+  th, td { border: 1px solid #e0dcd4; padding: 8px 10px; text-align: left; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e0dcd4; margin: 40px 0 24px; }
+  footer { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .quiz { background: #faf8f4; border: 1px solid #e0dcd4; border-radius: 6px;
+          padding: 20px 22px; }
+  .quiz-tag { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+              text-transform: uppercase; color: #8a6d3b; margin-bottom: 10px; }
+  .quiz-pergunta { font-weight: 700; margin: 0 0 10px; }
+  .quiz-veredito { margin: 0 0 10px; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  .quiz-veredito.certo { color: #1d6b3f; }
+  .quiz-veredito.errado { color: #8a2f2f; }
+  .quiz-exp { margin: 0; font-size: 16px; color: #4a4a4a; }
+  .quiz-sep { margin: 32px 0 28px; }
+  .nps { margin: 14px 0 0; font: 15px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .nps-q { margin-right: 10px; }
+  /* Estrela, e não o número 1–5: cinco caixinhas numeradas não dizem sozinhas
+     qual ponta é a boa, e o leitor tem que adivinhar se 1 é "péssimo" ou
+     "primeiro lugar". A régua de estrela já carrega a direção. */
+  .nps-b { font-size: 22px; line-height: 1; color: #d8d2c6; background: none; border: 0;
+           padding: 0 1px; cursor: pointer; vertical-align: middle; }
+  .nps-b.on { color: #8a6d3b; }
+  /* Checklists costam trazer tabela, e a 375px uma tabela de 3 colunas já fica
+     no limite. Aperta o padding em vez de deixar estourar a largura. */
+  @media (max-width: 480px) {
+    body { padding: 28px 18px 48px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+    .quiz { padding: 16px; }
+  }
+  /* O quiz é do e-mail, não da folha: quem imprime leva a ferramenta, não o
+     jogo. */
+  @media print {
+    body { padding: 0; max-width: none; font-size: 12pt; }
+    .marca { color: #000; }
+    footer, .quiz, .quiz-sep, .nps { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="quiz">
+  <div class="quiz-tag">Quiz da edição</div>
+  <p class="quiz-pergunta">Com o IPCA de 12 meses em 4,63%, onde a inflação ficou em relação à meta?</p>
+  <p class="quiz-veredito" id="qv"></p>
+  <p class="quiz-exp">A meta tem centro em 3,0% e teto de 4,5%. Com 4,63% em 12 meses, a inflação está acima do teto, e é por isso que o Banco Central corta a Selic com cautela.</p>
+</section>
+<script>
+(function () {
+  var q = {"pergunta":"Com o IPCA de 12 meses em 4,63%, onde a inflação ficou em relação à meta?","opcoes":[{"letra":"A","texto":"Abaixo do centro da meta, de 3,0%"},{"letra":"B","texto":"Entre o centro e o teto da meta"},{"letra":"C","texto":"Acima do teto de tolerância, de 4,5%"},{"letra":"D","texto":"Exatamente no centro da meta"}],"gabarito":"C","explicacao":"A meta tem centro em 3,0% e teto de 4,5%. Com 4,63% em 12 meses, a inflação está acima do teto, e é por isso que o Banco Central corta a Selic com cautela."};
+  var alvo = document.getElementById("qv");
+  var texto = function (l) {
+    for (var i = 0; i < q.opcoes.length; i++) if (q.opcoes[i].letra === l) return q.opcoes[i].texto;
+    return "";
+  };
+  var escolha = new URLSearchParams(location.search).get("o");
+  var certa = q.gabarito + ") " + texto(q.gabarito);
+  if (escolha && texto(escolha)) {
+    var acertou = escolha === q.gabarito;
+    alvo.textContent = acertou
+      ? "Você marcou " + certa + ". É essa."
+      : "Você marcou " + escolha + ") " + texto(escolha) + ". A resposta é " + certa + ".";
+    alvo.className = "quiz-veredito " + (acertou ? "certo" : "errado");
+  } else {
+    alvo.textContent = "A resposta é " + certa + ".";
+  }
+})();
+</script>
+<hr class="quiz-sep">
+<div class="marca">Doctor Invest</div>
+<h1>Painel de novembro de 2026, numa folha</h1>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Novembro</th>
+<th>O que observar em dezembro</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Selic</td>
+<td>13,75% ao ano; cinco cortes seguidos, 1,25 ponto no ciclo</td>
+<td>O ritmo dos próximos cortes</td>
+</tr>
+<tr>
+<td>IPCA de outubro</td>
+<td>0,14% no mês; 4,63% em 12 meses (teto da meta: 4,5%)</td>
+<td>Se o acumulado volta para baixo do teto</td>
+</tr>
+<tr>
+<td>IPCA-15 de novembro</td>
+<td>0,22% no mês; 4,64% em 12 meses</td>
+<td>O IPCA de novembro</td>
+</tr>
+<tr>
+<td>Juro real</td>
+<td>8,7% (Selic descontada a inflação de 12 meses)</td>
+<td>O pós-fixado acompanha a Selic</td>
+</tr>
+<tr>
+<td>CDI</td>
+<td>0,97% no mês; 12,77% no ano</td>
+<td>Compare com o seu pós-fixado</td>
+</tr>
+<tr>
+<td>Empregos formais (outubro)</td>
+<td>3.271 no mês; 1.263.935 no ano</td>
+<td>Ritmo de contratação</td>
+</tr>
+<tr>
+<td>Contas do governo</td>
+<td>superávit de R$ 52,3 bilhões em outubro; déficit de R$ 37,9 bilhões de janeiro a outubro</td>
+<td>Juro dos títulos longos</td>
+</tr>
+<tr>
+<td>Dívida líquida do setor público (outubro)</td>
+<td>69,7% do PIB</td>
+<td>Juro dos títulos longos</td>
+</tr>
+<tr>
+<td>Ibovespa</td>
+<td>alta de 6,2% no mês; 178.348 pontos; alta de 10,7% no ano</td>
+<td>Juro longo e juro americano</td>
+</tr>
+<tr>
+<td>Dólar</td>
+<td>alta de 2,4% no mês; R$ 5,55</td>
+<td>Juro americano</td>
+</tr>
+<tr>
+<td>Fed e juro americano</td>
+<td>juros de 3,75% a 4,00%; título de 10 anos em 4,94% no fim do mês, depois de 5,15% em 13/11</td>
+<td>Próxima reunião do Fed</td>
+</tr>
+<tr>
+<td>Brent</td>
+<td>menos 18,7%; US$ 95,66 o barril</td>
+<td>Demanda global</td>
+</tr>
+<tr>
+<td>Ouro e prata</td>
+<td>ouro menos 6,0% (US$ 3.665,80 a onça); prata menos 12,6% (US$ 42,92)</td>
+<td>Dólar e juro americano</td>
+</tr>
+</tbody></table>
+<p><strong>Conferência do seu pós-fixado (1º de janeiro a 30 de novembro)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aplicação</th>
+<th>Quanto rendeu no período</th>
+<th>CDI no período</th>
+<th>Rendeu ÷ CDI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td>12,77%</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>12,77%</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>12,77%</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>12,77%</td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Regra de bolso:</strong> a linha que fica muito abaixo do CDI tem um motivo com nome: taxa de administração, come-cotas ou produto mal escolhido. Pergunte qual é a quem vendeu. A diferença se repete todo ano e cresce junto com o patrimônio.</p>
+
+<hr>
+<footer>Hélio Barros · Doctor Invest · esta página acompanha a newsletter “A jornada do médico investidor”.</footer>
+</body>
+</html>
