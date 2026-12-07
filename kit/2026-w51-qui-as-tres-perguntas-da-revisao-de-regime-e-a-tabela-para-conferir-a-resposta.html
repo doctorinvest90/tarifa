@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As três perguntas da revisão de regime, e a tabela para conferir a resposta | Doctor Invest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0 auto; padding: 40px 24px 64px; max-width: 720px;
+         font: 17px/1.65 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  .marca { font: 600 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+           text-transform: uppercase; color: #8a6d3b; margin-bottom: 24px; }
+  ol, ul { padding-left: 24px; }
+  li { margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+  th, td { border: 1px solid #e0dcd4; padding: 8px 10px; text-align: left; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e0dcd4; margin: 40px 0 24px; }
+  footer { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .quiz { background: #faf8f4; border: 1px solid #e0dcd4; border-radius: 6px;
+          padding: 20px 22px; }
+  .quiz-tag { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+              text-transform: uppercase; color: #8a6d3b; margin-bottom: 10px; }
+  .quiz-pergunta { font-weight: 700; margin: 0 0 10px; }
+  .quiz-veredito { margin: 0 0 10px; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  .quiz-veredito.certo { color: #1d6b3f; }
+  .quiz-veredito.errado { color: #8a2f2f; }
+  .quiz-exp { margin: 0; font-size: 16px; color: #4a4a4a; }
+  .quiz-sep { margin: 32px 0 28px; }
+  .nps { margin: 14px 0 0; font: 15px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .nps-q { margin-right: 10px; }
+  /* Estrela, e não o número 1–5: cinco caixinhas numeradas não dizem sozinhas
+     qual ponta é a boa, e o leitor tem que adivinhar se 1 é "péssimo" ou
+     "primeiro lugar". A régua de estrela já carrega a direção. */
+  .nps-b { font-size: 22px; line-height: 1; color: #d8d2c6; background: none; border: 0;
+           padding: 0 1px; cursor: pointer; vertical-align: middle; }
+  .nps-b.on { color: #8a6d3b; }
+  /* Checklists costam trazer tabela, e a 375px uma tabela de 3 colunas já fica
+     no limite. Aperta o padding em vez de deixar estourar a largura. */
+  @media (max-width: 480px) {
+    body { padding: 28px 18px 48px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+    .quiz { padding: 16px; }
+  }
+  /* O quiz é do e-mail, não da folha: quem imprime leva a ferramenta, não o
+     jogo. */
+  @media print {
+    body { padding: 0; max-width: none; font-size: 12pt; }
+    .marca { color: #000; }
+    footer, .quiz, .quiz-sep, .nps { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="quiz">
+  <div class="quiz-tag">Quiz da edição</div>
+  <p class="quiz-pergunta">No Simples Nacional do médico, o que faz a mesma atividade ser tributada pelo Anexo III em vez do Anexo V?</p>
+  <p class="quiz-veredito" id="qv"></p>
+  <p class="quiz-exp">O Fator R é a razão entre folha e faturamento dos últimos doze meses; a partir de 28%, a atividade cai no Anexo III, que num faturamento de R$ 360 mil por ano tem alíquota efetiva de 8,60% contra 16,75% do Anexo V.</p>
+</section>
+<script>
+(function () {
+  var q = {"pergunta":"No Simples Nacional do médico, o que faz a mesma atividade ser tributada pelo Anexo III em vez do Anexo V?","opcoes":[{"letra":"A","texto":"Faturar menos de R$ 180 mil por ano"},{"letra":"B","texto":"A folha dos últimos 12 meses, com o pró-labore, chegar a 28% do faturamento (Fator R)"},{"letra":"C","texto":"Emitir nota como pessoa física"},{"letra":"D","texto":"Estar com a PJ aberta há mais de cinco anos"}],"gabarito":"B","explicacao":"O Fator R é a razão entre folha e faturamento dos últimos doze meses; a partir de 28%, a atividade cai no Anexo III, que num faturamento de R$ 360 mil por ano tem alíquota efetiva de 8,60% contra 16,75% do Anexo V."};
+  var alvo = document.getElementById("qv");
+  var texto = function (l) {
+    for (var i = 0; i < q.opcoes.length; i++) if (q.opcoes[i].letra === l) return q.opcoes[i].texto;
+    return "";
+  };
+  var escolha = new URLSearchParams(location.search).get("o");
+  var certa = q.gabarito + ") " + texto(q.gabarito);
+  if (escolha && texto(escolha)) {
+    var acertou = escolha === q.gabarito;
+    alvo.textContent = acertou
+      ? "Você marcou " + certa + ". É essa."
+      : "Você marcou " + escolha + ") " + texto(escolha) + ". A resposta é " + certa + ".";
+    alvo.className = "quiz-veredito " + (acertou ? "certo" : "errado");
+  } else {
+    alvo.textContent = "A resposta é " + certa + ".";
+  }
+})();
+</script>
+<hr class="quiz-sep">
+<div class="marca">Doctor Invest</div>
+<h1>As três perguntas da revisão de regime, e a tabela para conferir a resposta</h1>
+<p><strong>Mande ao contador, por escrito:</strong></p>
+<ol>
+<li><strong>Meu regime e meu anexo hoje.</strong> Em qual regime a PJ está e, no Simples, em qual anexo a atividade cai.</li>
+<li><strong>Meu Fator R dos últimos 12 meses.</strong> Se está no Anexo V, quanto falta de folha para 28% e quanto isso custa de INSS e IRPF.</li>
+<li><strong>A comparação dos três cenários</strong> para o faturamento projetado de 2027: Simples Anexo III, Anexo V e Lucro Presumido, com o imposto total de cada um, já com a CBS no lugar de PIS e Cofins.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Faturamento no ano</th>
+<th>Anexo III</th>
+<th>Anexo V</th>
+<th>Distância (bruta)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R$ 180 mil (R$ 15 mil/mês)</td>
+<td>6,00%</td>
+<td>15,50%</td>
+<td>9,50 pontos</td>
+</tr>
+<tr>
+<td>R$ 360 mil (R$ 30 mil/mês)</td>
+<td>8,60%</td>
+<td>16,75%</td>
+<td>8,15 pontos</td>
+</tr>
+<tr>
+<td>R$ 720 mil (R$ 60 mil/mês)</td>
+<td>11,05%</td>
+<td>18,13%</td>
+<td>7,08 pontos</td>
+</tr>
+</tbody></table>
+<p>A distância é bruta. Capturá-la exige levar o Fator R a 28%, e o pró-labore que faz isso paga INSS e IRPF. O ganho real é o que sobra depois dessa conta de imposto total, e é por isso que ela precisa ser feita caso a caso.</p>
+<p><strong>Regra do Fator R:</strong> folha dos últimos 12 meses (com o seu pró-labore) dividida pela receita dos últimos 12 meses. A partir de 28%, a atividade é tributada pelo Anexo III, mais barato. Abaixo de 28%, fica no Anexo V.</p>
+<p><strong>Lucro Presumido para serviços, regra de bolso (regras de 2026):</strong> base presumida de 32% do faturamento; sobre ela, IRPJ de 15% e CSLL de 9% (juntos, 7,68% do faturamento); PIS de 0,65% e COFINS de 3% sobre o faturamento (3,65%); ISS do seu município (entre 2% e 5%); adicional de 10% de IRPJ sobre o lucro presumido que passar de R$ 20 mil no mês; mais 20% de INSS patronal sobre o pró-labore. A partir de 2027, a reforma troca PIS e Cofins pela CBS e muda essa conta, então a comparação precisa ser refeita para o ano que vem.</p>
+<p><strong>Regra de bolso:</strong> regime não é definitivo. Revê-se, e a hora de rever para o próximo ano é agora, antes de ele começar.</p>
+
+<hr>
+<footer>Hélio Barros · Doctor Invest · esta página acompanha a newsletter “A jornada do médico investidor”.</footer>
+</body>
+</html>
