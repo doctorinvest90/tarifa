@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As 3 perguntas antes de mandar dinheiro para fora | Doctor Invest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0 auto; padding: 40px 24px 64px; max-width: 720px;
+         font: 17px/1.65 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  .marca { font: 600 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+           text-transform: uppercase; color: #8a6d3b; margin-bottom: 24px; }
+  ol, ul { padding-left: 24px; }
+  li { margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+  th, td { border: 1px solid #e0dcd4; padding: 8px 10px; text-align: left; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e0dcd4; margin: 40px 0 24px; }
+  footer { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .quiz { background: #faf8f4; border: 1px solid #e0dcd4; border-radius: 6px;
+          padding: 20px 22px; }
+  .quiz-tag { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+              text-transform: uppercase; color: #8a6d3b; margin-bottom: 10px; }
+  .quiz-pergunta { font-weight: 700; margin: 0 0 10px; }
+  .quiz-veredito { margin: 0 0 10px; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  .quiz-veredito.certo { color: #1d6b3f; }
+  .quiz-veredito.errado { color: #8a2f2f; }
+  .quiz-exp { margin: 0; font-size: 16px; color: #4a4a4a; }
+  .quiz-sep { margin: 32px 0 28px; }
+  .nps { margin: 14px 0 0; font: 15px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .nps-q { margin-right: 10px; }
+  /* Estrela, e não o número 1–5: cinco caixinhas numeradas não dizem sozinhas
+     qual ponta é a boa, e o leitor tem que adivinhar se 1 é "péssimo" ou
+     "primeiro lugar". A régua de estrela já carrega a direção. */
+  .nps-b { font-size: 22px; line-height: 1; color: #d8d2c6; background: none; border: 0;
+           padding: 0 1px; cursor: pointer; vertical-align: middle; }
+  .nps-b.on { color: #8a6d3b; }
+  /* Checklists costam trazer tabela, e a 375px uma tabela de 3 colunas já fica
+     no limite. Aperta o padding em vez de deixar estourar a largura. */
+  @media (max-width: 480px) {
+    body { padding: 28px 18px 48px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+    .quiz { padding: 16px; }
+  }
+  /* O quiz é do e-mail, não da folha: quem imprime leva a ferramenta, não o
+     jogo. */
+  @media print {
+    body { padding: 0; max-width: none; font-size: 12pt; }
+    .marca { color: #000; }
+    footer, .quiz, .quiz-sep, .nps { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="quiz">
+  <div class="quiz-tag">Quiz da edição</div>
+  <p class="quiz-pergunta">Um médico residente no Brasil tem US$ 1 milhão em ações e ETFs americanos guardados direto numa corretora dos EUA. Quanto fica de imposto de herança americano se ele falecer?</p>
+  <p class="quiz-veredito" id="qv"></p>
+  <p class="quiz-exp">Esses ativos são de fonte americana e entram na tabela progressiva dos EUA, que, com o crédito de US$ 13 mil, resulta em US$ 332,8 mil num patrimônio de US$ 1 milhão. A alíquota de 40% só incide sobre o que passa de US$ 1 milhão, então multiplicar o total por 40% exagera a conta.</p>
+</section>
+<script>
+(function () {
+  var q = {"pergunta":"Um médico residente no Brasil tem US$ 1 milhão em ações e ETFs americanos guardados direto numa corretora dos EUA. Quanto fica de imposto de herança americano se ele falecer?","opcoes":[{"letra":"A","texto":"Nada, porque ele não mora nos Estados Unidos"},{"letra":"B","texto":"40% sobre todo o valor, cerca de US$ 400 mil"},{"letra":"C","texto":"Cerca de US$ 332,8 mil, pela tabela de 18% a 40% já com o crédito"},{"letra":"D","texto":"Apenas o imposto estadual brasileiro sobre herança (ITCMD)"}],"gabarito":"C","explicacao":"Esses ativos são de fonte americana e entram na tabela progressiva dos EUA, que, com o crédito de US$ 13 mil, resulta em US$ 332,8 mil num patrimônio de US$ 1 milhão. A alíquota de 40% só incide sobre o que passa de US$ 1 milhão, então multiplicar o total por 40% exagera a conta."};
+  var alvo = document.getElementById("qv");
+  var texto = function (l) {
+    for (var i = 0; i < q.opcoes.length; i++) if (q.opcoes[i].letra === l) return q.opcoes[i].texto;
+    return "";
+  };
+  var escolha = new URLSearchParams(location.search).get("o");
+  var certa = q.gabarito + ") " + texto(q.gabarito);
+  if (escolha && texto(escolha)) {
+    var acertou = escolha === q.gabarito;
+    alvo.textContent = acertou
+      ? "Você marcou " + certa + ". É essa."
+      : "Você marcou " + escolha + ") " + texto(escolha) + ". A resposta é " + certa + ".";
+    alvo.className = "quiz-veredito " + (acertou ? "certo" : "errado");
+  } else {
+    alvo.textContent = "A resposta é " + certa + ".";
+  }
+})();
+</script>
+<hr class="quiz-sep">
+<div class="marca">Doctor Invest</div>
+<h1>As 3 perguntas antes de mandar dinheiro para fora</h1>
+<ol>
+<li><strong>Por que esse dinheiro está no exterior?</strong> Proteção de moeda e de país é motivo que se sustenta. Se o objetivo for buscar rendimento maior, desconfie: isso se discute sem sair do Brasil.</li>
+<li><strong>Como ele é tributado enquanto eu vivo?</strong> Confirme com o contador a declaração anual ao Banco Central (acima do limite) e o imposto sobre dividendos e ganhos na sua apuração aqui.</li>
+<li><strong>O que acontece com ele na minha morte?</strong> Verifique se é ativo de fonte americana: ação de empresa dos EUA e ETF domiciliado nos EUA, guardados direto na sua conta, entram na tabela abaixo; fundo e ETF brasileiros, em geral, não. Leve a pergunta ao planejador e ao advogado antes de aportar.</li>
+</ol>
+<p><strong>Imposto de herança dos EUA para residente no Brasil (tabela de 18% a 40%, já com o crédito de US$ 13 mil)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ativos de fonte americana</th>
+<th>Imposto</th>
+<th>Efetivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Até US$ 60 mil</td>
+<td>US$ 0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>US$ 100 mil</td>
+<td>US$ 10,8 mil</td>
+<td>10,8%</td>
+</tr>
+<tr>
+<td>US$ 300 mil</td>
+<td>US$ 74,8 mil</td>
+<td>24,9%</td>
+</tr>
+<tr>
+<td>US$ 500 mil</td>
+<td>US$ 142,8 mil</td>
+<td>28,6%</td>
+</tr>
+<tr>
+<td>US$ 1 milhão</td>
+<td>US$ 332,8 mil</td>
+<td>33,3%</td>
+</tr>
+</tbody></table>
+<p><strong>Regras de bolso:</strong></p>
+<ul>
+<li>O imposto de herança americano só existe sobre mais de US$ 60 mil em ativos de fonte americana. A alíquota de 40% só pega o que passa de US$ 1 milhão; para o valor efetivo, use a tabela. Aplicar 40% sobre o total exagera a conta.</li>
+<li>O que define o imposto é onde o ativo é considerado localizado para a lei americana, pouco importando o país em que você mora. Mesma exposição ao mercado americano por um fundo listado no Brasil costuma não disparar esse imposto.</li>
+<li>A mordida mora nos papéis de fonte americana guardados direto na sua conta: ações de empresas dos EUA e ETFs domiciliados nos EUA.</li>
+</ul>
+
+<hr>
+<footer>Hélio Barros · Doctor Invest · esta página acompanha a newsletter “A jornada do médico investidor”.</footer>
+</body>
+</html>
