@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu perfil de investidor em 10 minutos, longe de quem te vende | Doctor Invest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0 auto; padding: 40px 24px 64px; max-width: 720px;
+         font: 17px/1.65 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  .marca { font: 600 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+           text-transform: uppercase; color: #8a6d3b; margin-bottom: 24px; }
+  ol, ul { padding-left: 24px; }
+  li { margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+  th, td { border: 1px solid #e0dcd4; padding: 8px 10px; text-align: left; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e0dcd4; margin: 40px 0 24px; }
+  footer { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .quiz { background: #faf8f4; border: 1px solid #e0dcd4; border-radius: 6px;
+          padding: 20px 22px; }
+  .quiz-tag { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+              text-transform: uppercase; color: #8a6d3b; margin-bottom: 10px; }
+  .quiz-pergunta { font-weight: 700; margin: 0 0 10px; }
+  .quiz-veredito { margin: 0 0 10px; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  .quiz-veredito.certo { color: #1d6b3f; }
+  .quiz-veredito.errado { color: #8a2f2f; }
+  .quiz-exp { margin: 0; font-size: 16px; color: #4a4a4a; }
+  .quiz-sep { margin: 32px 0 28px; }
+  .nps { margin: 14px 0 0; font: 15px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .nps-q { margin-right: 10px; }
+  /* Estrela, e não o número 1–5: cinco caixinhas numeradas não dizem sozinhas
+     qual ponta é a boa, e o leitor tem que adivinhar se 1 é "péssimo" ou
+     "primeiro lugar". A régua de estrela já carrega a direção. */
+  .nps-b { font-size: 22px; line-height: 1; color: #d8d2c6; background: none; border: 0;
+           padding: 0 1px; cursor: pointer; vertical-align: middle; }
+  .nps-b.on { color: #8a6d3b; }
+  /* Checklists costam trazer tabela, e a 375px uma tabela de 3 colunas já fica
+     no limite. Aperta o padding em vez de deixar estourar a largura. */
+  @media (max-width: 480px) {
+    body { padding: 28px 18px 48px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+    .quiz { padding: 16px; }
+  }
+  /* O quiz é do e-mail, não da folha: quem imprime leva a ferramenta, não o
+     jogo. */
+  @media print {
+    body { padding: 0; max-width: none; font-size: 12pt; }
+    .marca { color: #000; }
+    footer, .quiz, .quiz-sep, .nps { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="quiz">
+  <div class="quiz-tag">Quiz da edição</div>
+  <p class="quiz-pergunta">Pela Resolução CVM 30, o que a instituição NÃO pode fazer com você?</p>
+  <p class="quiz-veredito" id="qv"></p>
+  <p class="quiz-exp">A norma veda recomendar produto inadequado ao perfil, e trata isso como infração grave. Por isso o caminho mais fácil para te empurrar um produto de risco alto é fazer o seu perfil sair arrojado: aí o produto vira &quot;adequado&quot; e a recomendação passa sem alerta. O &quot;estou ciente&quot; de desenquadramento vale só para a ordem que você mesmo dá, e a CVM já disse que não pode virar pretexto.</p>
+</section>
+<script>
+(function () {
+  var q = {"pergunta":"Pela Resolução CVM 30, o que a instituição NÃO pode fazer com você?","opcoes":[{"letra":"A","texto":"Recomendar um produto que não combina com o seu perfil de investidor"},{"letra":"B","texto":"Pedir que você responda um questionário de perfil"},{"letra":"C","texto":"Oferecer produtos de renda fixa na sua reserva"},{"letra":"D","texto":"Atualizar o seu perfil quando a sua vida muda"}],"gabarito":"A","explicacao":"A norma veda recomendar produto inadequado ao perfil, e trata isso como infração grave. Por isso o caminho mais fácil para te empurrar um produto de risco alto é fazer o seu perfil sair arrojado: aí o produto vira \"adequado\" e a recomendação passa sem alerta. O \"estou ciente\" de desenquadramento vale só para a ordem que você mesmo dá, e a CVM já disse que não pode virar pretexto."};
+  var alvo = document.getElementById("qv");
+  var texto = function (l) {
+    for (var i = 0; i < q.opcoes.length; i++) if (q.opcoes[i].letra === l) return q.opcoes[i].texto;
+    return "";
+  };
+  var escolha = new URLSearchParams(location.search).get("o");
+  var certa = q.gabarito + ") " + texto(q.gabarito);
+  if (escolha && texto(escolha)) {
+    var acertou = escolha === q.gabarito;
+    alvo.textContent = acertou
+      ? "Você marcou " + certa + ". É essa."
+      : "Você marcou " + escolha + ") " + texto(escolha) + ". A resposta é " + certa + ".";
+    alvo.className = "quiz-veredito " + (acertou ? "certo" : "errado");
+  } else {
+    alvo.textContent = "A resposta é " + certa + ".";
+  }
+})();
+</script>
+<hr class="quiz-sep">
+<div class="marca">Doctor Invest</div>
+<h1>Seu perfil de investidor em 10 minutos, longe de quem te vende</h1>
+<p><strong>Onde achar o seu perfil hoje</strong>
+No app de cada corretora e banco, procure &quot;perfil de investidor&quot;, &quot;suitability&quot; ou &quot;análise de perfil&quot;. Anote qual saiu (conservador, moderado ou arrojado) e a data. O perfil costuma ficar anos sem ser refeito, então um questionário que você respondeu lá atrás ainda pode estar governando o que te oferecem hoje.</p>
+<p><strong>As 5 perguntas para responder com honestidade</strong></p>
+<ol>
+<li>Se a sua carteira caísse 20% num único mês, você aguentaria sem vender? O que você faria no dia seguinte?</li>
+<li>Em quanto tempo você vai precisar de parte desse dinheiro? (reserva, meta curta, longo prazo)</li>
+<li>Quanto você precisa poder sacar a qualquer momento sem susto?</li>
+<li>Você entende os produtos que já tem na carteira, ou tem algum que você não sabe explicar?</li>
+<li>Qual parte da carteira pode oscilar bastante sem tirar o seu sono?</li>
+</ol>
+<p><strong>O que conferir no que já te venderam</strong></p>
+<table>
+<thead>
+<tr>
+<th>O que procurar</th>
+<th>Onde costuma estar</th>
+<th>O que isso te diz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Perfil marcado e data</td>
+<td>Área de perfil de investidor do app</td>
+<td>Se está velho ou mais arrojado do que você é</td>
+</tr>
+<tr>
+<td>Termo de &quot;estou ciente&quot; / desenquadramento</td>
+<td>Documentos assinados, contratos de produtos</td>
+<td>Que colocaram na sua carteira algo acima do seu perfil</td>
+</tr>
+<tr>
+<td>Produto que você não sabe explicar</td>
+<td>Extrato da carteira</td>
+<td>Que entrou sem você entender o risco</td>
+</tr>
+</tbody></table>
+<p><strong>Regra de bolso:</strong> quem monta o questionário é quem vende o produto. Desconfie de qualquer coisa de risco alto que só passou a caber na sua carteira depois que o seu perfil virou arrojado.</p>
+
+<hr>
+<footer>Hélio Barros · Doctor Invest · esta página acompanha a newsletter “A jornada do médico investidor”.</footer>
+</body>
+</html>
