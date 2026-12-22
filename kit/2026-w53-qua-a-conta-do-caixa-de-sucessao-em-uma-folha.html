@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A conta do caixa de sucessão em uma folha | Doctor Invest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0 auto; padding: 40px 24px 64px; max-width: 720px;
+         font: 17px/1.65 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  .marca { font: 600 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+           text-transform: uppercase; color: #8a6d3b; margin-bottom: 24px; }
+  ol, ul { padding-left: 24px; }
+  li { margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+  th, td { border: 1px solid #e0dcd4; padding: 8px 10px; text-align: left; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e0dcd4; margin: 40px 0 24px; }
+  footer { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .quiz { background: #faf8f4; border: 1px solid #e0dcd4; border-radius: 6px;
+          padding: 20px 22px; }
+  .quiz-tag { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+              text-transform: uppercase; color: #8a6d3b; margin-bottom: 10px; }
+  .quiz-pergunta { font-weight: 700; margin: 0 0 10px; }
+  .quiz-veredito { margin: 0 0 10px; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  .quiz-veredito.certo { color: #1d6b3f; }
+  .quiz-veredito.errado { color: #8a2f2f; }
+  .quiz-exp { margin: 0; font-size: 16px; color: #4a4a4a; }
+  .quiz-sep { margin: 32px 0 28px; }
+  .nps { margin: 14px 0 0; font: 15px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .nps-q { margin-right: 10px; }
+  /* Estrela, e não o número 1–5: cinco caixinhas numeradas não dizem sozinhas
+     qual ponta é a boa, e o leitor tem que adivinhar se 1 é "péssimo" ou
+     "primeiro lugar". A régua de estrela já carrega a direção. */
+  .nps-b { font-size: 22px; line-height: 1; color: #d8d2c6; background: none; border: 0;
+           padding: 0 1px; cursor: pointer; vertical-align: middle; }
+  .nps-b.on { color: #8a6d3b; }
+  /* Checklists costam trazer tabela, e a 375px uma tabela de 3 colunas já fica
+     no limite. Aperta o padding em vez de deixar estourar a largura. */
+  @media (max-width: 480px) {
+    body { padding: 28px 18px 48px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+    .quiz { padding: 16px; }
+  }
+  /* O quiz é do e-mail, não da folha: quem imprime leva a ferramenta, não o
+     jogo. */
+  @media print {
+    body { padding: 0; max-width: none; font-size: 12pt; }
+    .marca { color: #000; }
+    footer, .quiz, .quiz-sep, .nps { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="quiz">
+  <div class="quiz-tag">Quiz da edição</div>
+  <p class="quiz-pergunta">Por que o seguro de vida ajuda a família a pagar o ITCMD sem vender bens com pressa?</p>
+  <p class="quiz-veredito" id="qv"></p>
+  <p class="quiz-exp">Pela lei, o capital do seguro de vida não é herança: vai direto ao beneficiário nomeado, fora do inventário e em semanas. Esse caixa paga o imposto e as custas sem a família precisar vender um bem com desconto.</p>
+</section>
+<script>
+(function () {
+  var q = {"pergunta":"Por que o seguro de vida ajuda a família a pagar o ITCMD sem vender bens com pressa?","opcoes":[{"letra":"A","texto":"Porque o valor do seguro abate o imposto devido no inventário"},{"letra":"B","texto":"Porque o capital não é herança, não entra no inventário e chega ao beneficiário antes da partilha"},{"letra":"C","texto":"Porque a seguradora paga o imposto direto para o Estado"},{"letra":"D","texto":"Porque o seguro isenta o patrimônio do ITCMD"}],"gabarito":"B","explicacao":"Pela lei, o capital do seguro de vida não é herança: vai direto ao beneficiário nomeado, fora do inventário e em semanas. Esse caixa paga o imposto e as custas sem a família precisar vender um bem com desconto."};
+  var alvo = document.getElementById("qv");
+  var texto = function (l) {
+    for (var i = 0; i < q.opcoes.length; i++) if (q.opcoes[i].letra === l) return q.opcoes[i].texto;
+    return "";
+  };
+  var escolha = new URLSearchParams(location.search).get("o");
+  var certa = q.gabarito + ") " + texto(q.gabarito);
+  if (escolha && texto(escolha)) {
+    var acertou = escolha === q.gabarito;
+    alvo.textContent = acertou
+      ? "Você marcou " + certa + ". É essa."
+      : "Você marcou " + escolha + ") " + texto(escolha) + ". A resposta é " + certa + ".";
+    alvo.className = "quiz-veredito " + (acertou ? "certo" : "errado");
+  } else {
+    alvo.textContent = "A resposta é " + certa + ".";
+  }
+})();
+</script>
+<hr class="quiz-sep">
+<div class="marca">Doctor Invest</div>
+<h1>A conta do caixa de sucessão em uma folha</h1>
+<p>Preencha com os valores de hoje. O resultado é o capital de seguro de vida temporário que tira a venda com pressa da mesa.</p>
+<table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Patrimônio que entra no inventário (fora a meação do cônjuge)</td>
+<td>R$</td>
+</tr>
+<tr>
+<td>ITCMD do seu estado (alíquota)</td>
+<td>%</td>
+</tr>
+<tr>
+<td><strong>Imposto estimado (patrimônio × alíquota)</strong></td>
+<td>R$</td>
+</tr>
+<tr>
+<td>Margem para custas e honorários</td>
+<td>R$</td>
+</tr>
+<tr>
+<td><strong>Caixa necessário no inventário</strong></td>
+<td>R$</td>
+</tr>
+<tr>
+<td>Dinheiro que a família acessa fora do espólio</td>
+<td>R$</td>
+</tr>
+<tr>
+<td><strong>Diferença: o que falta de caixa</strong></td>
+<td>R$</td>
+</tr>
+</tbody></table>
+<p><strong>ITCMD de referência</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Alíquota em São Paulo</td>
+<td>4%</td>
+</tr>
+<tr>
+<td>Teto nacional (Resolução do Senado)</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>Prazo para abrir o inventário (CPC)</td>
+<td>2 meses da morte</td>
+</tr>
+</tbody></table>
+<p><strong>As 3 perguntas sobre a apólice que você já tem</strong></p>
+<ol>
+<li><strong>Qual é o capital segurado?</strong> Compare com o caixa necessário do quadro acima.</li>
+<li><strong>Há um beneficiário nomeado?</strong> Beneficiário nomeado recebe direto, fora do inventário. Sem nomear, a lei define quem recebe, e isso costuma atrasar o dinheiro.</li>
+<li><strong>É temporário ou vitalício resgatável?</strong> Para cobrir a sucessão, o temporário faz o trabalho por bem menos.</li>
+</ol>
+<p><strong>Regra de bolso:</strong> pela lei, o capital do seguro de vida não é herança. Não entra no inventário, não paga ITCMD e vai para o beneficiário nomeado antes de a partilha terminar.</p>
+
+<hr>
+<footer>Hélio Barros · Doctor Invest · esta página acompanha a newsletter “A jornada do médico investidor”.</footer>
+</body>
+</html>
