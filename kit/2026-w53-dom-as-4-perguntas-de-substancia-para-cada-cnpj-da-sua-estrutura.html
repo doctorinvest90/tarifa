@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As 4 perguntas de substância para cada CNPJ da sua estrutura | Doctor Invest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0 auto; padding: 40px 24px 64px; max-width: 720px;
+         font: 17px/1.65 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; }
+  .marca { font: 600 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+           text-transform: uppercase; color: #8a6d3b; margin-bottom: 24px; }
+  ol, ul { padding-left: 24px; }
+  li { margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 24px 0; }
+  th, td { border: 1px solid #e0dcd4; padding: 8px 10px; text-align: left; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e0dcd4; margin: 40px 0 24px; }
+  footer { font: 14px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .quiz { background: #faf8f4; border: 1px solid #e0dcd4; border-radius: 6px;
+          padding: 20px 22px; }
+  .quiz-tag { font: 600 12px/1 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+              text-transform: uppercase; color: #8a6d3b; margin-bottom: 10px; }
+  .quiz-pergunta { font-weight: 700; margin: 0 0 10px; }
+  .quiz-veredito { margin: 0 0 10px; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  .quiz-veredito.certo { color: #1d6b3f; }
+  .quiz-veredito.errado { color: #8a2f2f; }
+  .quiz-exp { margin: 0; font-size: 16px; color: #4a4a4a; }
+  .quiz-sep { margin: 32px 0 28px; }
+  .nps { margin: 14px 0 0; font: 15px/1.5 -apple-system, system-ui, sans-serif; color: #6b6b6b; }
+  .nps-q { margin-right: 10px; }
+  /* Estrela, e não o número 1–5: cinco caixinhas numeradas não dizem sozinhas
+     qual ponta é a boa, e o leitor tem que adivinhar se 1 é "péssimo" ou
+     "primeiro lugar". A régua de estrela já carrega a direção. */
+  .nps-b { font-size: 22px; line-height: 1; color: #d8d2c6; background: none; border: 0;
+           padding: 0 1px; cursor: pointer; vertical-align: middle; }
+  .nps-b.on { color: #8a6d3b; }
+  /* Checklists costam trazer tabela, e a 375px uma tabela de 3 colunas já fica
+     no limite. Aperta o padding em vez de deixar estourar a largura. */
+  @media (max-width: 480px) {
+    body { padding: 28px 18px 48px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+    .quiz { padding: 16px; }
+  }
+  /* O quiz é do e-mail, não da folha: quem imprime leva a ferramenta, não o
+     jogo. */
+  @media print {
+    body { padding: 0; max-width: none; font-size: 12pt; }
+    .marca { color: #000; }
+    footer, .quiz, .quiz-sep, .nps { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="quiz">
+  <div class="quiz-tag">Quiz da edição</div>
+  <p class="quiz-pergunta">Quando a Receita entende que vários CNPJs de uma clínica são, na prática, uma empresa só para caber no Simples, o que acontece?</p>
+  <p class="quiz-veredito" id="qv"></p>
+  <p class="quiz-exp">Caracterizada a interposição de pessoas, a Receita soma o faturamento dos CNPJs e exclui a estrutura do Simples sobre a receita inteira, cobrando a diferença de imposto dos últimos cinco anos com Selic e multa. A multa de ofício parte de 75% e pode igualar o próprio imposto quando há simulação.</p>
+</section>
+<script>
+(function () {
+  var q = {"pergunta":"Quando a Receita entende que vários CNPJs de uma clínica são, na prática, uma empresa só para caber no Simples, o que acontece?","opcoes":[{"letra":"A","texto":"Só o faturamento que passou do teto sai do Simples; o resto fica"},{"letra":"B","texto":"A clínica paga uma multa fixa e continua no Simples"},{"letra":"C","texto":"A Receita soma o faturamento de todos, exclui do Simples e cobra a diferença dos últimos anos com juros e multa"},{"letra":"D","texto":"Nada, porque os CNPJs têm donos diferentes no contrato"}],"gabarito":"C","explicacao":"Caracterizada a interposição de pessoas, a Receita soma o faturamento dos CNPJs e exclui a estrutura do Simples sobre a receita inteira, cobrando a diferença de imposto dos últimos cinco anos com Selic e multa. A multa de ofício parte de 75% e pode igualar o próprio imposto quando há simulação."};
+  var alvo = document.getElementById("qv");
+  var texto = function (l) {
+    for (var i = 0; i < q.opcoes.length; i++) if (q.opcoes[i].letra === l) return q.opcoes[i].texto;
+    return "";
+  };
+  var escolha = new URLSearchParams(location.search).get("o");
+  var certa = q.gabarito + ") " + texto(q.gabarito);
+  if (escolha && texto(escolha)) {
+    var acertou = escolha === q.gabarito;
+    alvo.textContent = acertou
+      ? "Você marcou " + certa + ". É essa."
+      : "Você marcou " + escolha + ") " + texto(escolha) + ". A resposta é " + certa + ".";
+    alvo.className = "quiz-veredito " + (acertou ? "certo" : "errado");
+  } else {
+    alvo.textContent = "A resposta é " + certa + ".";
+  }
+})();
+</script>
+<hr class="quiz-sep">
+<div class="marca">Doctor Invest</div>
+<h1>As 4 perguntas de substância para cada CNPJ da sua estrutura</h1>
+<p>Liste todos os CNPJs ligados à atividade da clínica. Para cada um, responda:</p>
+<ol>
+<li><strong>Tem pacientes ou clientes próprios?</strong> Ou atende exatamente as mesmas pessoas que o seu CNPJ principal?</li>
+<li><strong>Tem estrutura própria?</strong> Sala, equipe, conta bancária e agenda separadas, ou tudo compartilhado com a sua operação?</li>
+<li><strong>Tem razão de existir além do imposto?</strong> Uma atividade, uma especialidade, uma unidade que se sustenta por si.</li>
+<li><strong>A pessoa que consta como dona trabalha ali de verdade?</strong> Ou é só um nome no contrato social?</li>
+</ol>
+<p>Um &quot;não&quot; nas quatro é o sinal de interposição de pessoas que a Receita procura. Leve esse CNPJ ao seu contador ou tributarista antes do próximo faturamento.</p>
+<p><strong>Números de referência</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Teto do Simples Nacional (por ano)</td>
+<td>R$ 4,8 milhões</td>
+</tr>
+<tr>
+<td>Soma do faturamento quando há sócio em comum</td>
+<td>A Receita soma todas as empresas, sócio a sócio</td>
+</tr>
+<tr>
+<td>Período que a Receita pode rever</td>
+<td>Até 5 anos</td>
+</tr>
+<tr>
+<td>Multa de ofício (base)</td>
+<td>75% do imposto que faltou</td>
+</tr>
+<tr>
+<td>Multa quando caracteriza a simulação</td>
+<td>Pode igualar o imposto (100%); 150% na reincidência</td>
+</tr>
+<tr>
+<td>Juros sobre a dívida</td>
+<td>Selic, desde cada vencimento</td>
+</tr>
+</tbody></table>
+<p><strong>Regra de bolso:</strong> dois CNPJs com o mesmo sócio somam faturamento automaticamente para o teto. Trocar o sócio por um familiar só tira a soma automática quando esse familiar exerce a atividade de verdade. Sem atividade própria, a estrutura é tratada como uma empresa só.</p>
+
+<hr>
+<footer>Hélio Barros · Doctor Invest · esta página acompanha a newsletter “A jornada do médico investidor”.</footer>
+</body>
+</html>
